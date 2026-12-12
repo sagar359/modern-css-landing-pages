@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ember &amp; Oak · Wood-fired kitchen</title>
+  <meta name="description" content="Restaurant landing page demo built with modern CSS: Popover API with @starting-style, subgrid, :has() tabs, scroll snap and light-dark().">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#" class="brand">Ember <i>&amp;</i> Oak</a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="btn" popovertarget="book">Book a table</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">Wood-fired kitchen · Est. 2019</p>
+        <h1>Slow fire. <em>Honest</em> food.</h1>
+        <p>Seasonal plates cooked over oak embers, natural wines and a long table that's always got room for one more.</p>
+        <div class="actions">
+          <button class="btn" popovertarget="book">Reserve tonight</button>
+          <a class="link" href="#menu">See the menu →</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plate"><span></span></div>
+        <div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Tonight's menu</h2>
+      <div class="tabs" role="radiogroup" aria-label="Menu section">
+        <label><input type="radio" name="tab" value="small" checked> Small plates</label>
+        <label><input type="radio" name="tab" value="fire"> From the fire</label>
+        <label><input type="radio" name="tab" value="sweet"> Sweet</label>
+      </div>
+
+      <div class="dishes" data-tab="small">
+        <article class="dish"><h3>Charred leeks</h3><p>Hazelnut, brown butter, smoked salt</p><b>₹420</b></article>
+        <article class="dish"><h3>Ember-roasted beetroot</h3><p>Whipped feta, dill oil, toasted seeds</p><b>₹460</b></article>
+        <article class="dish"><h3>Sourdough &amp; cultured butter</h3><p>Baked every morning in the wood oven</p><b>₹260</b></article>
+      </div>
+      <div class="dishes" data-tab="fire">
+        <article class="dish"><h3>Oak-smoked chicken</h3><p>Green chilli yoghurt, grilled flatbread</p><b>₹780</b></article>
+        <article class="dish"><h3>Whole roasted cauliflower</h3><p>Tahini, pomegranate, pistachio dukkah</p><b>₹640</b></article>
+        <article class="dish"><h3>Fire-grilled prawns</h3><p>Garlic, lime, burnt-chilli butter</p><b>₹920</b></article>
+      </div>
+      <div class="dishes" data-tab="sweet">
+        <article class="dish"><h3>Ember-baked apple</h3><p>Salted caramel, vanilla cream</p><b>₹380</b></article>
+        <article class="dish"><h3>Dark chocolate tart</h3><p>Smoked sea salt, crème fraîche</p><b>₹420</b></article>
+        <article class="dish"><h3>Cardamom kulfi</h3><p>Charred pineapple, mint</p><b>₹340</b></article>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+      <h2>From the hearth</h2>
+      <div class="gallery" tabindex="0" aria-label="Photo strip, scroll sideways">
+        <figure class="shot s1"><figcaption>The oak oven, lit at 7 every morning</figcaption></figure>
+        <figure class="shot s2"><figcaption>Vegetables from two farms an hour away</figcaption></figure>
+        <figure class="shot s3"><figcaption>The long table: twelve seats, walk-ins welcome</figcaption></figure>
+        <figure class="shot s4"><figcaption>Natural wines, chosen by the glass</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="visit" class="visit">
+      <div>
+        <h2>Visit us</h2>
+        <p>Tuesday to Sunday, 6 pm to 11 pm<br>Brunch on weekends, 11 am to 3 pm</p>
+        <p>14 Hearth Lane, Old Town</p>
+      </div>
+      <button class="btn btn-light" popovertarget="book">Book a table</button>
+    </section>
+  </main>
+
+  <!-- Popover API: opens without JavaScript, closes on Esc or outside click -->
+  <div id="book" popover class="sheet">
+    <h2>Book a table</h2>
+    <form onsubmit="event.preventDefault(); this.innerHTML = '<p class=done>Thanks! This is a demo, so no booking was made.</p>';">
+      <label>Name <input required autocomplete="name"></label>
+      <div class="row">
+        <label>Date <input type="date" required></label>
+        <label>Guests
+          <select><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+        </label>
+      </div>
+      <button class="btn">Request booking</button>
+    </form>
+    <button class="close" popovertarget="book" popovertargetaction="hide" aria-label="Close">✕</button>
+  </div>
+
+  <footer class="foot">Ember &amp; Oak is a fictional restaurant made for a CSS demo. <a href="../index.html">← All landing pages</a></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern CSS Landing Pages</title>
+  <meta name="description" content="Three landing pages built with plain HTML and modern CSS: container queries, :has(), scroll-driven animations, Popover API, @property and more.">
+  <style>
+    :root { color-scheme: light dark; --bg: light-dark(#f6f7f9, #0f1115); --card: light-dark(#fff, #181b21); --line: light-dark(#e3e6ea, #2a2e36); --muted: light-dark(#5b6470, #9aa3ad); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.6 ui-sans-serif, system-ui, sans-serif; background: var(--bg); }
+    main { width: min(1100px, 100% - 2.5rem); margin: auto; padding: 4rem 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
+    p.lead { color: var(--muted); max-width: 60ch; margin: 0 0 3rem; }
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    a.card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: translate .2s, box-shadow .2s; }
+    a.card:hover, a.card:focus-visible { translate: 0 -4px; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .35); }
+    .thumb { height: 170px; }
+    .t1 { background: radial-gradient(circle at 80% 0, #8f6bff, transparent 60%), radial-gradient(circle at 0 100%, #35d0e0, transparent 55%), #14121f; }
+    .t2 { background: radial-gradient(circle at 70% 80%, #ffb347, #d9541e 40%, #3a170a 85%); }
+    .t3 { background: linear-gradient(135deg, #0b0d10 55%, #c6ff3d 55%); }
+    .body { padding: 1.25rem 1.4rem 1.5rem; }
+    h2 { margin: 0 0 .3rem; font-size: 1.25rem; }
+    .body p { margin: 0 0 .8rem; color: var(--muted); }
+    ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+    li { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Modern CSS Landing Pages</h1>
+    <p class="lead">Three landing pages written in plain HTML and CSS, each built to show off features that now work in every major browser. No frameworks, no build step, almost no JavaScript.</p>
+    <div class="grid">
+      <a class="card" href="pulse-analytics/">
+        <div class="thumb t1"></div>
+        <div class="body"><h2>Pulse Analytics</h2><p>Dark SaaS product page with a live-looking dashboard.</p>
+          <ul><li>Container queries</li><li>:has()</li><li>Scroll-driven animation</li><li>oklch()</li></ul></div>
+      </a>
+      <a class="card" href="ember-oak/">
+        <div class="thumb t2"></div>
+        <div class="body"><h2>Ember &amp; Oak</h2><p>Warm restaurant page with a booking pop-up and menu tabs.</p>
+          <ul><li>Popover API</li><li>@starting-style</li><li>Subgrid</li><li>light-dark()</li></ul></div>
+      </a>
+      <a class="card" href="stride-fitness/">
+        <div class="thumb t3"></div>
+        <div class="body"><h2>Stride Fitness</h2><p>Bold app page with a CSS-only phone and animated rings.</p>
+          <ul><li>@property</li><li>scroll() timeline</li><li>cqi units</li><li>Counters</li></ul></div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

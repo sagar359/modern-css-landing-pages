@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Analytics · Product analytics without the noise</title>
+  <meta name="description" content="Landing page demo for a SaaS analytics product, built with modern CSS: container queries, :has(), scroll-driven animations and oklch colours.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#"><span class="logo-mark"></span>Pulse</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#pricing">Start free</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Product analytics, minus the noise</p>
+      <h1>Know which features your users <span class="grad">actually love</span>.</h1>
+      <p class="lead">Pulse turns raw events into three answers your team needs every week: what people use, where they get stuck and what makes them come back.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#pricing">Start 14-day trial</a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+
+      <div class="dash" aria-label="Product preview">
+        <div class="dash-top"><i></i><i></i><i></i><span>pulse.app / overview</span></div>
+        <div class="dash-grid">
+          <div class="kpi"><small>Weekly active</small><b>18,420</b><em class="up">+12.4%</em></div>
+          <div class="kpi"><small>Activation</small><b>63%</b><em class="up">+4.1%</em></div>
+          <div class="kpi"><small>Churn</small><b>2.8%</b><em class="down">−0.6%</em></div>
+          <div class="chart">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 110 C40 100 60 70 100 76 S160 40 200 52 260 30 300 28 360 12 400 16 V140 H0Z" fill="url(#fill)"/>
+              <path d="M0 110 C40 100 60 70 100 76 S160 40 200 52 260 30 300 28 360 12 400 16" fill="none" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos" aria-label="Teams using Pulse">
+      <p>Trusted by product teams at</p>
+      <ul><li>Northwind</li><li>Lumen&nbsp;Labs</li><li>Bluefin</li><li>Orbitly</li><li>Kitecraft</li></ul>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Everything you need. Nothing you'll ignore.</h2>
+      <div class="feature-grid">
+        <article class="card reveal">
+          <span class="icon">◎</span>
+          <h3>Feature adoption</h3>
+          <p>See who tried each feature, who came back to it and who gave up, without writing a single SQL query.</p>
+        </article>
+        <article class="card reveal">
+          <span class="icon">⇢</span>
+          <h3>Funnels that explain</h3>
+          <p>Every drop-off links to the sessions behind it, so you see the "why", not just the percentage.</p>
+        </article>
+        <article class="card reveal">
+          <span class="icon">↻</span>
+          <h3>Retention cohorts</h3>
+          <p>Compare week-one cohorts side by side and spot the release that changed your retention curve.</p>
+        </article>
+        <article class="card card-wide reveal">
+          <span class="icon">✦</span>
+          <h3>Weekly digest, written for humans</h3>
+          <p>Every Monday, Pulse sends a short summary of what changed and why it matters. Your whole team reads it, not just the analyst.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2>Simple pricing</h2>
+      <p class="lead">Pick a plan. Change it whenever you like.</p>
+      <fieldset class="billing">
+        <legend class="sr-only">Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly" checked> Monthly</label>
+        <label><input type="radio" name="billing" value="yearly"> Yearly <small>save 20%</small></label>
+      </fieldset>
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="price"><span class="m">$0</span><span class="y">$0</span><small>/month</small></p>
+          <ul><li>Up to 10k events / month</li><li>3 dashboards</li><li>7-day history</li></ul>
+          <a class="btn btn-ghost" href="#">Start free</a>
+        </article>
+        <article class="plan plan-featured">
+          <span class="tag">Most popular</span>
+          <h3>Growth</h3>
+          <p class="price"><span class="m">$49</span><span class="y">$39</span><small>/month</small></p>
+          <ul><li>1M events / month</li><li>Unlimited dashboards</li><li>Funnels and cohorts</li><li>Weekly digest</li></ul>
+          <a class="btn" href="#">Start trial</a>
+        </article>
+        <article class="plan">
+          <h3>Scale</h3>
+          <p class="price"><span class="m">$199</span><span class="y">$159</span><small>/month</small></p>
+          <ul><li>Unlimited events</li><li>SSO and audit log</li><li>Data warehouse sync</li></ul>
+          <a class="btn btn-ghost" href="#">Talk to us</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Questions</h2>
+      <details name="faq" open><summary>How long does setup take?</summary><p>Most teams send their first events within 15 minutes using our JavaScript snippet or one of the server SDKs.</p></details>
+      <details name="faq"><summary>Do you sell or share our data?</summary><p>No. Your data is only used to run your workspace, and you can export or delete it at any time.</p></details>
+      <details name="faq"><summary>Can I cancel any time?</summary><p>Yes. Monthly plans stop at the end of the billing period, with no cancellation fee.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Pulse is a fictional product made for a CSS demo. <a href="../index.html">← All landing pages</a></p>
+  </footer>
+</body>
+</html>

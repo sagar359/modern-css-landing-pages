@@ -1,0 +1,145 @@
+/* Ember & Oak: warm restaurant landing page
+   Modern CSS used: light-dark(), Popover API + @starting-style transitions,
+   :has() tabs, subgrid, scroll-snap, clamp() type, native nesting. */
+
+:root {
+  color-scheme: light dark;
+  --cream: light-dark(#f7f1e8, #1c1612);
+  --paper: light-dark(#fffaf3, #261e18);
+  --ink: light-dark(#2b1d14, #f3e9dc);
+  --muted: light-dark(#7a6656, #b9a693);
+  --ember: #d9541e;
+  --ember-2: #f2a03d;
+  --line: light-dark(#e6d8c6, #3a2e25);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 1.05rem/1.65 ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+main > section { width: min(1100px, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(4rem, 8vw, 6.5rem); }
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  padding: .8rem 1.4rem; border: 0; border-radius: 999px;
+  background: var(--ember); color: #fff;
+  transition: background .2s, transform .2s;
+  &:hover { background: #b9410f; transform: translateY(-2px); }
+  &:focus-visible { outline: 3px solid var(--ember-2); outline-offset: 3px; }
+}
+.btn-light { background: #fff; color: var(--ember); &:hover { background: #fff3e6; } }
+.link { color: var(--ember); font-weight: 700; text-decoration: none; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .9rem clamp(1.25rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--cream) 85%, transparent);
+  backdrop-filter: blur(10px);
+  nav { display: flex; gap: 1.75rem; a { color: var(--muted); text-decoration: none; font-weight: 500; &:hover { color: var(--ink); } } }
+  @media (width < 720px) { nav { display: none; } }
+}
+.brand { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-decoration: none; color: inherit; i { color: var(--ember); } }
+
+/* Hero */
+.hero {
+  display: grid; gap: 3rem; align-items: center;
+  grid-template-columns: 1.1fr .9fr;
+  @media (width < 820px) { grid-template-columns: 1fr; }
+  h1 { font-size: clamp(3rem, 8vw, 5.4rem); letter-spacing: -.02em; }
+  h1 em { color: var(--ember); }
+  p { color: var(--muted); max-width: 46ch; }
+}
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; color: var(--ember) !important; }
+.actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+
+/* A plate and flickering flames drawn in CSS */
+.hero-art { position: relative; aspect-ratio: 1; max-width: 420px; justify-self: center; width: 100%; }
+.plate {
+  position: absolute; inset: 8%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--paper) 55%, var(--line) 56%, var(--paper) 60%);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / .3);
+  span { position: absolute; inset: 28%; border-radius: 45% 55% 50% 50%;
+    background: radial-gradient(circle at 35% 35%, #f6c37a, #c9692a 55%, #6d2f12); rotate: -15deg; }
+}
+.flame {
+  position: absolute; bottom: 2%; width: 15%; aspect-ratio: 1 / 1.7; opacity: .85;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 75%, #ffe08a, var(--ember-2) 40%, var(--ember) 70%, transparent 72%);
+  filter: blur(2px); transform-origin: bottom center;
+  @media (prefers-reduced-motion: no-preference) { animation: flicker 1.4s ease-in-out infinite alternate; }
+}
+.f1 { left: 26%; } .f2 { left: 41%; width: 18%; bottom: 0; animation-delay: .3s; } .f3 { left: 59%; animation-delay: .6s; }
+@keyframes flicker { from { scale: 1 1; } to { scale: .9 1.12; } }
+
+/* Menu tabs: radio inputs + :has(), no JavaScript */
+.menu { text-align: center; }
+.tabs {
+  display: inline-flex; gap: .3rem; padding: .3rem; margin-bottom: 2.5rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  label { padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer; font-weight: 600; color: var(--muted); }
+  input { position: absolute; opacity: 0; }
+  label:has(:checked) { background: var(--ink); color: var(--cream); }
+  label:has(:focus-visible) { outline: 2px solid var(--ember); }
+}
+.dishes {
+  display: none; text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;
+}
+.menu:has([value="small"]:checked) [data-tab="small"],
+.menu:has([value="fire"]:checked) [data-tab="fire"],
+.menu:has([value="sweet"]:checked) [data-tab="sweet"] { display: grid; }
+
+/* Subgrid keeps title, description and price lined up across cards */
+.dish {
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: .4rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem;
+  h3 { font-size: 1.35rem; margin: 0; }
+  p { color: var(--muted); margin: 0; }
+  b { color: var(--ember); align-self: end; }
+}
+
+/* Gallery with scroll snap */
+.gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 360px); gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; overscroll-behavior-x: contain;
+  &:focus-visible { outline: 2px solid var(--ember); outline-offset: 6px; border-radius: 8px; }
+}
+.shot {
+  margin: 0; aspect-ratio: 4 / 5; border-radius: 18px; scroll-snap-align: start;
+  display: flex; align-items: flex-end; padding: 1.25rem; color: #fff; font-weight: 600;
+  figcaption { text-shadow: 0 1px 10px rgb(0 0 0 / .5); }
+}
+.s1 { background: radial-gradient(circle at 50% 80%, #ffb347, #b8430f 40%, #2b1308 80%); }
+.s2 { background: linear-gradient(160deg, #7fa65a, #3e5b2c 60%, #1f2d17); }
+.s3 { background: linear-gradient(200deg, #c89b6d, #7b4f2c 55%, #3a2414); }
+.s4 { background: linear-gradient(180deg, #8c2f39, #4a1520 70%, #22090f); }
+
+/* Visit band */
+.visit {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem;
+  background: var(--ember); color: #fff; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem) !important;
+  margin-block-end: 4rem; p { opacity: .9; }
+}
+
+/* Booking popover with entry/exit animation via @starting-style */
+.sheet {
+  border: 0; border-radius: 22px; padding: 2rem; width: min(440px, 92vw);
+  background: var(--paper); color: var(--ink); box-shadow: 0 40px 100px -20px rgb(0 0 0 / .45);
+  opacity: 0; translate: 0 20px;
+  transition: opacity .25s, translate .25s, overlay .25s allow-discrete, display .25s allow-discrete;
+  &:popover-open { opacity: 1; translate: 0 0; }
+  &::backdrop { background: rgb(20 10 5 / .45); backdrop-filter: blur(3px); }
+  form { display: grid; gap: 1rem; }
+  label { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; }
+  input, select { font: inherit; padding: .7rem .8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); color: var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .close { position: absolute; top: 1rem; right: 1rem; border: 0; background: none; font-size: 1.1rem; cursor: pointer; color: var(--muted); }
+  .done { font-weight: 600; color: var(--ember); }
+}
+@starting-style { .sheet:popover-open { opacity: 0; translate: 0 20px; } }
+
+.foot { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: .9rem; a { color: var(--ember); } }

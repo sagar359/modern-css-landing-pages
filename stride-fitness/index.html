@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stride · Training that adapts to your week</title>
+  <meta name="description" content="Fitness app landing page demo built with modern CSS: @property animations, scroll() progress bar, container query units and a CSS-only phone mock-up.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="logo" href="#">stride<span>.</span></a>
+    <a class="pill" href="#get">Get the app</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <h1>Training that adapts to <u>your</u> week.</h1>
+        <p>Missed a run? Slept badly? Stride rebuilds your plan every morning, so you keep moving forward without burning out.</p>
+        <div class="stores" id="get">
+          <a href="#" class="store"><small>Download on the</small>App Store</a>
+          <a href="#" class="store"><small>Get it on</small>Google Play</a>
+        </div>
+        <ul class="proof">
+          <li><b>4.8★</b> average rating</li>
+          <li><b>2.1M</b> workouts logged</li>
+        </ul>
+      </div>
+
+      <div class="phone" aria-label="App preview">
+        <div class="screen">
+          <p class="hello">Good morning, Asha</p>
+          <div class="rings">
+            <div class="ring r-move" style="--target: 82"><span>82%</span><small>Move</small></div>
+            <div class="ring r-sleep" style="--target: 64"><span>64%</span><small>Recovery</small></div>
+          </div>
+          <div class="today">
+            <small>Today's plan</small>
+            <b>Easy run · 5 km</b>
+            <span>Adjusted from intervals: your recovery is low.</span>
+          </div>
+          <div class="week">
+            <i style="--h: 40%"></i><i style="--h: 70%"></i><i style="--h: 55%"></i><i style="--h: 90%"></i><i style="--h: 30%"></i><i style="--h: 65%"></i><i class="now" style="--h: 50%"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How Stride plans your training</h2>
+      <ol class="steps">
+        <li><h3>Tell it your goal</h3><p>A first 5K, a faster half marathon, or just three good workouts a week.</p></li>
+        <li><h3>Live your life</h3><p>Stride reads sleep, steps and heart rate from the health app you already use.</p></li>
+        <li><h3>Get today's best workout</h3><p>Every morning the plan adjusts: harder when you're fresh, easier when you're not.</p></li>
+      </ol>
+    </section>
+
+    <section class="cards">
+      <article class="tile t-big"><h3>Coach notes</h3><p>Short, plain-language tips after every session. No jargon, no shouting.</p></article>
+      <article class="tile"><h3>Routes</h3><p>Safe, well-lit routes near you, sorted by distance.</p></article>
+      <article class="tile"><h3>Strength</h3><p>20-minute sessions with zero equipment.</p></article>
+      <article class="tile t-accent"><h3>Streaks that forgive</h3><p>Rest days count. Your streak won't break because you listened to your body.</p></article>
+    </section>
+
+    <section class="quote">
+      <blockquote>
+        <p>“I'd quit every plan I tried by week three. Stride is the first one that bent instead of breaking.”</p>
+        <footer>Mira, ran her first 10K at 41</footer>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="end">Stride is a fictional app made for a CSS demo. <a href="../index.html">← All landing pages</a></footer>
+</body>
+</html>
